@@ -8,7 +8,7 @@ from fastapi.responses import JSONResponse
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from app.database import init_db
-from app.routers import bookings
+from app.routers import bookings, flats
 
 logger = logging.getLogger(__name__)
 
@@ -64,6 +64,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(title="Shree Residency API", redirect_slashes=False, lifespan=lifespan)
 add_error_handling(app)
 add_cors(app)
+app.include_router(flats.router)
 app.include_router(bookings.router)
 
 
