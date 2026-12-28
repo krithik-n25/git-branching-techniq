@@ -1,0 +1,41 @@
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  white-space: nowrap;
+  transition: color var(--dur-mid) var(--ease-out), background-color var(--dur-mid) var(--ease-out);
+  animation: status-badge-pop var(--dur-mid) var(--ease-spring);
+}
+
+.status-badge--sm {
+  padding: 3px 10px;
+  font-size: var(--fs-xs);
+}
+
+.status-badge--available {
+  color: var(--color-available);
+  background: var(--color-available-soft);
+}
+
+.status-badge--booked {
+  color: var(--color-booked);
+  background: var(--color-booked-soft);
+}
+
+.status-badge__dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes status-badge-pop {
+  from { transform: scale(0.85); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
