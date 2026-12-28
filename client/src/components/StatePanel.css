@@ -1,0 +1,79 @@
+.state-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  min-height: 360px;
+  padding: var(--space-7) var(--space-6);
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--color-line);
+  background: var(--color-glass);
+  text-align: center;
+  animation: state-panel-in var(--dur-slow) var(--ease-out) backwards;
+}
+
+@keyframes state-panel-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+.state-panel__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: var(--space-2);
+  border-radius: 50%;
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  background: var(--color-orange-soft);
+  color: var(--color-racing-orange);
+}
+
+.state-panel--error .state-panel__icon {
+  background: var(--color-booked-soft);
+  color: var(--color-booked);
+}
+
+.state-panel--empty .state-panel__icon {
+  background: var(--color-powder-soft);
+  color: var(--color-powder-blue);
+}
+
+.state-panel__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-xl);
+}
+
+.state-panel__text {
+  max-width: 44ch;
+  color: var(--color-text-muted);
+}
+
+.state-panel__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+/* shimmer skeleton for F2 loading states (same look as the tower page) */
+.f2-skeleton {
+  display: block;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(
+    100deg,
+    var(--color-surface) 30%,
+    var(--color-surface-2) 50%,
+    var(--color-surface) 70%
+  );
+  background-size: 300% 100%;
+  animation: f2-shimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes f2-shimmer {
+  from { background-position: 100% 0; }
+  to { background-position: 0 0; }
+}
