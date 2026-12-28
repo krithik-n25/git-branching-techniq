@@ -1,0 +1,193 @@
+.flat-box {
+  --tilt-x: 0deg;
+  --tilt-y: 0deg;
+  --lift: 0px;
+  --glare-x: 50%;
+  --glare-y: 0%;
+  --status: var(--color-available);
+  --status-soft: var(--color-available-soft);
+  --status-glow: var(--color-available-glow);
+  --status-side: var(--face-available-side);
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+  perspective: 700px;
+  text-align: left;
+  border-radius: var(--radius-lg);
+}
+
+.flat-box--booked {
+  --status: var(--color-booked);
+  --status-soft: var(--color-booked-soft);
+  --status-glow: var(--color-booked-glow);
+  --status-side: var(--face-booked-side);
+}
+
+/* the "keycap" – a raised 3D block with a visible side edge */
+.flat-box__body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-height: 104px;
+  padding: var(--space-4) var(--space-4) var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--status);
+  background:
+    linear-gradient(160deg, var(--status-soft), transparent 70%),
+    var(--color-surface);
+  box-shadow:
+    0 6px 0 var(--status-side),
+    0 10px 24px var(--color-shadow-soft);
+  transform-style: preserve-3d;
+  transform: translateY(var(--lift)) rotateX(var(--tilt-x)) rotateY(var(--tilt-y));
+  transition:
+    transform var(--dur-mid) var(--ease-out),
+    box-shadow var(--dur-mid) var(--ease-out),
+    opacity var(--dur-mid) var(--ease-out);
+}
+
+.flat-box:hover,
+.flat-box:focus-visible {
+  --lift: -6px;
+}
+
+.flat-box:hover .flat-box__body,
+.flat-box:focus-visible .flat-box__body {
+  box-shadow:
+    0 6px 0 var(--status-side),
+    0 24px 36px var(--color-shadow),
+    0 0 24px var(--status-glow);
+}
+
+.flat-box:active {
+  --lift: -1px;
+}
+
+.flat-box:focus-visible {
+  outline: none;
+}
+
+.flat-box:focus-visible .flat-box__body {
+  outline: 2px solid var(--color-pure-white);
+  outline-offset: 3px;
+}
+
+.flat-box.is-selected .flat-box__body {
+  border-color: var(--color-racing-orange);
+  box-shadow:
+    0 6px 0 var(--color-racing-orange-deep),
+    0 0 0 3px var(--color-orange-soft),
+    0 18px 34px var(--color-shadow);
+}
+
+.flat-box.is-dim .flat-box__body {
+  opacity: 0.28;
+}
+
+.flat-box__glare {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at var(--glare-x) var(--glare-y),
+    var(--color-glass-strong),
+    transparent 55%
+  );
+  opacity: 0;
+  transition: opacity var(--dur-mid) var(--ease-out);
+}
+
+.flat-box:hover .flat-box__glare {
+  opacity: 1;
+}
+
+.flat-box__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  transform: translateZ(22px);
+}
+
+.flat-box__no {
+  font-family: var(--font-display);
+  font-size: var(--fs-sm);
+  letter-spacing: 0.06em;
+  color: var(--color-text);
+  white-space: nowrap;
+}
+
+.flat-box__dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--status);
+  box-shadow: 0 0 10px var(--status-glow);
+}
+
+.flat-box__type {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-mid);
+  color: var(--color-text-muted);
+  transform: translateZ(14px);
+}
+
+/* extra line with the price – revealed on hover / focus */
+.flat-box__price {
+  margin-top: auto;
+  padding-top: var(--space-2);
+  font-size: var(--fs-sm);
+  font-weight: 700;
+  color: var(--status);
+  opacity: 0;
+  transform: translate3d(0, 6px, 18px);
+  transition:
+    opacity var(--dur-mid) var(--ease-out),
+    transform var(--dur-mid) var(--ease-out);
+}
+
+.flat-box:hover .flat-box__price,
+.flat-box:focus-visible .flat-box__price,
+.flat-box.is-selected .flat-box__price {
+  opacity: 1;
+  transform: translate3d(0, 0, 18px);
+}
+
+@media (hover: none) {
+  .flat-box__price {
+    opacity: 1;
+    transform: translate3d(0, 0, 18px);
+  }
+}
+
+@media (max-width: 640px) {
+  .flat-box__body {
+    min-height: 92px;
+    padding: var(--space-3) var(--space-2) var(--space-2);
+    border-radius: var(--radius-md);
+  }
+
+  .flat-box__no {
+    font-size: 0.66rem;
+    letter-spacing: 0;
+  }
+
+  .flat-box__dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .flat-box__type {
+    font-size: 0.62rem;
+    letter-spacing: 0.06em;
+  }
+
+  .flat-box__price {
+    font-size: 0.62rem;
+  }
+}

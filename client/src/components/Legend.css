@@ -1,0 +1,53 @@
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legend__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-line);
+  font-size: var(--fs-sm);
+  color: var(--color-text-muted);
+}
+
+.legend__item--button {
+  transition:
+    color var(--dur-fast) var(--ease-out),
+    border-color var(--dur-mid) var(--ease-out),
+    background-color var(--dur-mid) var(--ease-out);
+}
+
+.legend__item--button:hover {
+  color: var(--color-text);
+  border-color: var(--color-line-strong);
+}
+
+.legend__item--button.is-active {
+  color: var(--color-text);
+  border-color: var(--color-text-muted);
+  background: var(--color-glass-strong);
+}
+
+.legend__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend__swatch--available {
+  background: var(--color-available);
+  box-shadow: 0 0 10px var(--color-available-glow);
+}
+
+.legend__swatch--booked {
+  background: var(--color-booked);
+  box-shadow: 0 0 10px var(--color-booked-glow);
+}

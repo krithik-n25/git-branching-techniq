@@ -1,0 +1,116 @@
+/* =====================================================================
+   THEME – every colour, font, size, spacing, radius, shadow and motion
+   value lives here. Other CSS files only use these variables.
+   Picked from the screenshots:
+     Powder Blue #A8C9C8 · Pure White #FFFFFF · Vibrant Racing Orange #F45B0B
+     on a deep charcoal studio background, wide technical display type.
+   ===================================================================== */
+
+:root {
+  /* ---- Brand palette (from screenshot 1) ---- */
+  --color-powder-blue: #A8C9C8;
+  --color-pure-white: #FFFFFF;
+  --color-racing-orange: #F45B0B;
+  --color-racing-orange-hover: #FF6B1F;
+  --color-racing-orange-deep: #C94505;
+  --color-black: #000000;
+
+  /* ---- Surfaces (charcoal studio, screenshot 2) ---- */
+  --color-bg: #141414;
+  --color-bg-soft: #1A1A1A;
+  --color-surface: #202020;
+  --color-surface-2: #292929;
+  --color-line: rgba(255, 255, 255, 0.08);
+  --color-line-strong: rgba(255, 255, 255, 0.18);
+  --color-glass: rgba(255, 255, 255, 0.04);
+  --color-glass-strong: rgba(255, 255, 255, 0.08);
+  --color-overlay: rgba(20, 20, 20, 0.72);
+  --color-shadow: rgba(0, 0, 0, 0.55);
+  --color-shadow-soft: rgba(0, 0, 0, 0.3);
+
+  /* ---- Text ---- */
+  --color-text: #F4F4F2;
+  --color-text-muted: #A3A3A0;
+  --color-text-dim: #6E6E6B;
+  --color-ink: #141414;
+
+  /* ---- Accent tints ---- */
+  --color-orange-soft: rgba(244, 91, 11, 0.14);
+  --color-orange-glow: rgba(244, 91, 11, 0.5);
+  --color-powder-soft: rgba(168, 201, 200, 0.14);
+  --color-powder-glow: rgba(168, 201, 200, 0.22);
+
+  /* ---- Status (green-ish / red-ish, tuned to the palette) ---- */
+  --color-available: #4CC38A;
+  --color-available-soft: rgba(76, 195, 138, 0.14);
+  --color-available-glow: rgba(76, 195, 138, 0.45);
+  --color-booked: #E5484D;
+  --color-booked-soft: rgba(229, 72, 77, 0.14);
+  --color-booked-glow: rgba(229, 72, 77, 0.45);
+
+  /* ---- 3D face shading (derived from the colours above) ---- */
+  --face-available-front: color-mix(in srgb, var(--color-available) 82%, var(--color-pure-white));
+  --face-available-top: color-mix(in srgb, var(--color-available) 60%, var(--color-pure-white));
+  --face-available-side: color-mix(in srgb, var(--color-available) 68%, var(--color-black));
+  --face-booked-front: color-mix(in srgb, var(--color-booked) 88%, var(--color-pure-white));
+  --face-booked-top: color-mix(in srgb, var(--color-booked) 65%, var(--color-pure-white));
+  --face-booked-side: color-mix(in srgb, var(--color-booked) 66%, var(--color-black));
+  --face-concrete: var(--color-powder-blue);
+  --face-concrete-top: color-mix(in srgb, var(--color-powder-blue) 70%, var(--color-pure-white));
+  --face-concrete-side: color-mix(in srgb, var(--color-powder-blue) 62%, var(--color-black));
+  --face-plinth: var(--color-surface-2);
+  --face-plinth-top: var(--color-surface);
+  --face-plinth-side: var(--color-bg-soft);
+  --face-glass: rgba(20, 20, 20, 0.28);
+  --face-glass-line: rgba(255, 255, 255, 0.55);
+  --face-glass-shine: rgba(255, 255, 255, 0.35);
+
+  /* ---- Fonts ---- */
+  --font-display: 'Michroma', 'Eurostile', 'Arial Black', sans-serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-serif: 'DM Serif Display', Georgia, serif;
+
+  /* ---- Font sizes ---- */
+  --fs-xs: 0.72rem;
+  --fs-sm: 0.85rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.15rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-hero: clamp(2.6rem, 5.4vw, 4.6rem);
+  --tracking-wide: 0.32em;
+  --tracking-mid: 0.14em;
+
+  /* ---- Spacing ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --page-max: 1280px;
+  --page-pad: clamp(16px, 4vw, 48px);
+  --nav-h: 72px;
+
+  /* ---- Radius (palette cards ≈ 18px, pill buttons) ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* ---- Shadows ---- */
+  --shadow-card: 0 10px 30px var(--color-shadow-soft);
+  --shadow-lift: 0 22px 40px var(--color-shadow);
+  --shadow-orange: 0 10px 30px var(--color-orange-glow);
+
+  /* ---- Motion ---- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-fast: 160ms;
+  --dur-mid: 320ms;
+  --dur-slow: 700ms;
+}
