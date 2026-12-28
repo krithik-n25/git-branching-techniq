@@ -1,7 +1,7 @@
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator, model_validator
 
 from app.main import add_cors, add_error_handling
 
@@ -10,6 +10,19 @@ ORIGIN = {"Origin": "http://localhost:5173"}
 
 class Contact(BaseModel):
     phone: str
+
+    @field_validator("phone")
+    @classmethod
+    def ten_digits(cls, value):
+        if len(value) != 10:
+            raise ValueError("Phone must be 10 digits")
+        return value
+
+    @model_validator(mode="after")
+    def not_all_zeros(self):
+        if self.phone == "0000000000":
+            raise ValueError("Please enter a real phone number")
+        return self
 
 
 @pytest.fixture
@@ -59,6 +72,19 @@ def test_missing_body_field(broken_client):
     r = broken_client.post("/validate", json={})
     assert r.status_code == 400
     assert r.json() == {"error": "phone: field required"}
+
+
+@pytest.mark.parametrize(
+    ("phone", "message"),
+    [
+        ("123", "Phone must be 10 digits"),
+        ("0000000000", "Please enter a real phone number"),
+    ],
+)
+def test_custom_validator_message_is_sent_as_written(broken_client, phone, message):
+    r = broken_client.post("/validate", json={"phone": phone})
+    assert r.status_code == 400
+    assert r.json() == {"error": message}
 
 
 def test_malformed_json(broken_client):

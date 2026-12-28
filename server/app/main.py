@@ -27,6 +27,10 @@ def add_error_handling(app: FastAPI) -> None:
     @app.exception_handler(RequestValidationError)
     async def validation_error(request: Request, exc: RequestValidationError):
         first = exc.errors()[0]
+        if first["type"] == "value_error":
+            # Raised by our own validator: send its message exactly as written.
+            message = first["msg"].removeprefix("Value error, ")
+            return JSONResponse({"error": message}, status_code=400)
         # loc looks like ("body", "phone"); the last name is the field.
         field = [part for part in first["loc"] if isinstance(part, str)][-1]
         message = first["msg"]
